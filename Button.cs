@@ -10,6 +10,11 @@ public class Button
     private const int OnClickMaxSubscribers = 3;
     private int _onClickSubscribersCounter;
 
+    public Button(string text)
+    {
+        Text = text;
+    }
+
     public event EventHandler? OnClick
     {
         add
