@@ -4,7 +4,7 @@ public class Clock
 {
     public void RunOnce()
     {
-        Console.WriteLine(DateTime.Now.ToShortTimeString());
+        Console.WriteLine(DateTime.Now.ToLongTimeString());
     }
 
     public void HandleEvent(object? sender, EventArgs args)
