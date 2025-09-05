@@ -27,7 +27,7 @@ public static class MainLogic
     private static void TestBankAccount()
     {
         var account = new BankAccount();
-        var fileLogger = new FileLogger();
+        var fileLogger = new FileLogger("account.log");
 
         account.OnBalanceChanged += (oldBalance, newBalance) => fileLogger.Log($"Баланс изменился, {oldBalance} -> {newBalance}");
 
