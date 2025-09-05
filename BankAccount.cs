@@ -2,24 +2,32 @@
 
 public class BankAccount
 {
-    public decimal Balance { get; private set; }
+    private decimal _balance;
 
-    public event Action<decimal>? OnBalanceChanged;
-
-    private void BalanceChanged(decimal obj)
+    public decimal Balance
     {
-        OnBalanceChanged?.Invoke(obj);
+        get => _balance;
+        private set
+        {
+            BalanceChanged(_balance, value);
+            _balance = value;
+        }
+    }
+
+    public event Action<decimal, decimal>? OnBalanceChanged;
+
+    private void BalanceChanged(decimal oldBalance, decimal newBalance)
+    {
+        OnBalanceChanged?.Invoke(oldBalance, newBalance);
     }
 
     public void Deposit(decimal amount)
     {
         Balance += amount;
-        BalanceChanged(Balance);
     }
 
-    public void Withdraw(decimal amout)
+    public void Withdraw(decimal amount)
     {
-        Balance -= amout;
-        BalanceChanged(Balance);
+        Balance -= amount;
     }
 }

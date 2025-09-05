@@ -24,9 +24,23 @@ public static class MainLogic
         timer.OnTick -= counter.HandleEvent;
     }
 
+    private static void TestBankAccount()
+    {
+        var account = new BankAccount();
+        var fileLogger = new FileLogger();
+
+        account.OnBalanceChanged += (oldBalance, newBalance) => fileLogger.Log($"Баланс изменился, {oldBalance} -> {newBalance}");
+
+        account.Deposit(100);
+        account.Withdraw(50);
+        account.Deposit(13);
+    }
+
     public static void RunLogic()
     {
         StartTimers();
+        Console.Write(Environment.NewLine);
+        TestBankAccount();
     }
 }
 
